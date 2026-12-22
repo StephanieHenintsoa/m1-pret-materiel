@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 14:31 | 3 | Ajout de Bootstrap dans la liste et le formulaire,  : menu, tableau, pastilles, champs, boutons, pied de page | Dans `formulaire.html`, les `<link>` étaient avant le `<!DOCTYPE html>` et le `<script>` entre `</head>` et `<body>` | `<link>` remis dans le `<head>` et `<script>` juste avant `</body>` |
 | 15:03 | 4 | Captures de la liste et du formulaire à 360, 768 et 1280 px, faites avec l'aide de l'IA, et test du menu mobile | À 360 px, le tableau (395 px) est plus large que la place disponible (336 px) | Le bloc `table-responsive` fait défiler le tableau seul, sans faire déborder la page |
 | 15:13 | 5 | Page `detail.html` d'après la maquette: carte de l'équipement, bouton « Emprunter » vers le formulaire, historique des prêts | | |
-| | 6 | | | |
+| 15:25 | 6 | Défi A : bouton de thème sombre sur les trois pages | | |
 
 ### Questions posées par le TP
 
@@ -98,10 +98,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A, thème sombre
+- **Démarche suivie** : code brouillonné avec l'IA. Justification des choix :
+  - `data-bs-theme` est placé sur `<html>` : Bootstrap change alors les couleurs de toute la page, sans règle dans `style.css`.
+  - Le JavaScript est dans un seul fichier, `js/theme.js`, pour ne pas le recopier dans les trois pages.
+  - Le script est chargé dans le `<head>` pour appliquer le thème avant l'affichage. Le bouton n'existe pas encore à ce moment-là, d'où `DOMContentLoaded`.
+  - `localStorage` garde le thème choisi quand on change de page.
+  - `border-bottom` est ajouté au menu, car il a la même couleur que le fond en thème sombre.
+- **Résultat** (captures dans `journal/seance-01/captures/`) : le bouton change le thème et son texte, et le choix est conservé d'une page à l'autre. Captures : `defi-A-liste-sombre-1280.png`, `defi-A-formulaire-sombre-1280.png`, `defi-A-detail-sombre-1280.png` et `defi-A-liste-sombre-360.png`.
+- **Limites constatées** : en thème sombre, le bleu du bouton « Voir » est peu contrasté (3,43 pour 1, alors que le minimum conseillé est 4,5). Le thème sombre réglé dans le système n'est pas pris en compte : la première visite est toujours en clair. Sans JavaScript, le bouton ne fait rien.
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
