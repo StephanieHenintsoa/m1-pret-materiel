@@ -2,15 +2,14 @@
 
 | | |
 |---|---|
-| **Numéro ETU** | |
-| **Nom et prénom** | |
-| **Date** | |
+| **Numéro ETU** | 002632 |
+| **Nom et prénom** | RAZAKAMANANA Henintsoa Stephanie |
+| **Date** | 22/12/2026 |
 | **Durée réelle** | |
-| **Dépôt public** | |
+| **Dépôt public** | https://github.com/StephanieHenintsoa/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | |
 
----
 
 ## 1. Avant de commencer (3 min)
 
@@ -18,11 +17,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
+| Formulaire HTML | ☐ | ☒ | ☐ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☒ | ☐ | ☐ |
+| Grille Bootstrap | ☒ | ☐ | ☐ | ☐ |
+| Tests responsive | ☒ | ☐ | ☐ | ☐ |
 
 ---
 
@@ -32,9 +31,9 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
+| 13:59 | 1 | Création du dépôt et des dossiers, puis page `liste.html` avec le tableau des équipements | | |
+| 14:13 | 2 | Page `formulaire.html` : champs du nouveau prêt, chacun avec son `label` | | |
+| 14:31 | 3 | Ajout de Bootstrap dans la liste et le formulaire, avec l'aide de l'IA : menu, tableau, pastilles, champs, boutons, pied de page | Dans `formulaire.html`, les `<link>` étaient avant le `<!DOCTYPE html>` et le `<script>` entre `</head>` et `<body>` | `<link>` remis dans le `<head>` et `<script>` juste avant `</body>` |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -49,7 +48,9 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : `id` sert à reconnaître un élément dans la page, donc il doit être unique. Je l'utilise par exemple pour relier un `label` à son champ avec `for`. `name`, lui, est le nom que porte la donnée quand on envoie le formulaire.
+>
+> PHP utilisera donc `name`. Par exemple, pour récupérer le nom de l'emprunteur, on écrira `$_POST['emprunteur']`. Si on oublie le `name`, la valeur du champ n'est pas envoyée, même s'il a un `id`.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
