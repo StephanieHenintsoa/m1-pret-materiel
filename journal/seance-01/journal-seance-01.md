@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 | 13:59 | 1 | Création du dépôt et des dossiers, puis page `liste.html` avec le tableau des équipements | | |
 | 14:13 | 2 | Page `formulaire.html` : champs du nouveau prêt, chacun avec son `label` | | |
 | 14:31 | 3 | Ajout de Bootstrap dans la liste et le formulaire, avec l'aide de l'IA : menu, tableau, pastilles, champs, boutons, pied de page | Dans `formulaire.html`, les `<link>` étaient avant le `<!DOCTYPE html>` et le `<script>` entre `</head>` et `<body>` | `<link>` remis dans le `<head>` et `<script>` juste avant `</body>` |
-| | 4 | | | |
+| 15:03 | 4 | Captures de la liste et du formulaire à 360, 768 et 1280 px, faites avec l'aide de l'IA, et test du menu mobile | À 360 px, le tableau (395 px) est plus large que la place disponible (336 px) | Le bloc `table-responsive` fait défiler le tableau seul, sans faire déborder la page |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -54,7 +54,9 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : le menu se replie en dessous de 768 px. À 767 px, on voit le bouton à trois barres, et à 768 px les liens s'affichent normalement.
+>
+> C'est la classe `navbar-expand-md` qui fixe ce seuil : `md` correspond à 768 px dans Bootstrap. Avec `navbar-expand-lg`, le menu se replierait plus tôt, en dessous de 992 px.
 
 ---
 
