@@ -33,9 +33,9 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 13:59 | 1 | Création du dépôt et des dossiers, puis page `liste.html` avec le tableau des équipements | | |
 | 14:13 | 2 | Page `formulaire.html` : champs du nouveau prêt, chacun avec son `label` | | |
-| 14:31 | 3 | Ajout de Bootstrap dans la liste et le formulaire, avec l'aide de l'IA : menu, tableau, pastilles, champs, boutons, pied de page | Dans `formulaire.html`, les `<link>` étaient avant le `<!DOCTYPE html>` et le `<script>` entre `</head>` et `<body>` | `<link>` remis dans le `<head>` et `<script>` juste avant `</body>` |
+| 14:31 | 3 | Ajout de Bootstrap dans la liste et le formulaire,  : menu, tableau, pastilles, champs, boutons, pied de page | Dans `formulaire.html`, les `<link>` étaient avant le `<!DOCTYPE html>` et le `<script>` entre `</head>` et `<body>` | `<link>` remis dans le `<head>` et `<script>` juste avant `</body>` |
 | 15:03 | 4 | Captures de la liste et du formulaire à 360, 768 et 1280 px, faites avec l'aide de l'IA, et test du menu mobile | À 360 px, le tableau (395 px) est plus large que la place disponible (336 px) | Le bloc `table-responsive` fait défiler le tableau seul, sans faire déborder la page |
-| | 5 | | | |
+| 15:13 | 5 | Page `detail.html` d'après la maquette: carte de l'équipement, bouton « Emprunter » vers le formulaire, historique des prêts | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
