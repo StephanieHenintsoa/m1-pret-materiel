@@ -78,11 +78,11 @@ Solution trouvée
 
 
 
-
+21:05 - 21:23
 2
-
-
-
+Page `liste.php` : tableau alimenté par la base, pastille de couleur selon l'état, message « Aucun équipement » si la liste est vide, avec l'aide de l'IA
+Le code PHP du tableau était placé avant le `<!DOCTYPE html>`, et le tableau statique était encore dans la page
+Seule la requête reste en haut du fichier ; la boucle `foreach` remplace les lignes statiques dans le `<tbody>`
 
 
 
@@ -134,9 +134,25 @@ Solution trouvée
 
 Questions posées par le TP
 Partie 1 : quelle différence de comportement entre php init.php lancé une première fois et une seconde fois ? Quel rôle joue PDO::ERRMODE_EXCEPTION ? Pourquoi le fichier .sqlite n'est-il pas versionné ?
+
 Réponse :
+PDO::ERRMODE_EXCEPTION permet à PDO de déclencher une exception lorsqu'une erreur survient lors de l'exécution d'une requête SQL.
+Cela permet de détecter les erreurs et de les gérer avec try/catch, au lieu de les ignorer silencieusement.
+
+Le fichier .sqlite n'est pas versionné parce qu'il contient les données de la base de données générées localement. Il peut être recréé à partir du fichier schema.sql avec php init.php.
+
+
 Partie 2 : quelle différence entre <?= ... ?> et <?php echo ... ?> ? Pourquoi (int) devant $eq['id'] ?
+
 Réponse :
+Les deux syntaxes permettent d'afficher une valeur en PHP.
+- <?= ... ?> est une syntaxe raccourcie de <?php echo ...; ?>.
+- <?php echo ...; ?> est la syntaxe classique pour afficher une valeur.
+Les deux syntaxes produisent le même résultat.
+
+(int) permet de convertir la valeur en nombre entier (integer).
+
+
 Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?
 Réponse :
 Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre include et require ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?

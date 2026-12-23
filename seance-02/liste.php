@@ -1,3 +1,16 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+// Couleur de la pastille selon l'état
+$couleurs = [
+    'Disponible' => 'success',
+    'Prêté'      => 'warning',
+    'En panne'   => 'danger',
+];
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -12,7 +25,7 @@
   <header>
     <nav class="navbar navbar-expand-md bg-dark border-bottom" data-bs-theme="dark" aria-label="Navigation principale">
       <div class="container">
-        <a class="navbar-brand" href="index.html">Prêt de matériel</a>
+        <a class="navbar-brand" href="index.php">Prêt de matériel</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="Afficher le menu">
           <span class="navbar-toggler-icon"></span>
@@ -20,10 +33,10 @@
         <div class="collapse navbar-collapse" id="menu">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="liste.html">Équipements</a>
+              <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+              <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
             </li>
           </ul>
           <button type="button" class="btn btn-sm btn-outline-light ms-md-3" id="bascule-theme">Thème sombre</button>
@@ -45,30 +58,19 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>VP-001</td>
-            <td>Vidéoprojecteur</td>
-            <td><span class="badge rounded-pill text-bg-success">Disponible</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.html">Voir</a></td>
-          </tr>
-          <tr>
-            <td>PC-002</td>
-            <td>Ordinateur portable</td>
-            <td><span class="badge rounded-pill text-bg-warning">Prêté</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.html">Voir</a></td>
-          </tr>
-          <tr>
-            <td>IM-003</td>
-            <td>Imprimante</td>
-            <td><span class="badge rounded-pill text-bg-danger">En panne</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.html">Voir</a></td>
-          </tr>
-          <tr>
-            <td>EC-004</td>
-            <td>Écran externe</td>
-            <td><span class="badge rounded-pill text-bg-success">Disponible</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.html">Voir</a></td>
-          </tr>
+          <?php if (empty($equipements)): ?>
+            <tr>
+              <td colspan="4" class="text-center text-body-secondary">Aucun équipement</td>
+            </tr>
+          <?php endif; ?>
+          <?php foreach ($equipements as $eq): ?>
+            <tr>
+              <td><?= e($eq['reference']) ?></td>
+              <td><?= e($eq['designation']) ?></td>
+              <td><span class="badge rounded-pill text-bg-<?= $couleurs[$eq['etat']] ?? 'secondary' ?>"><?= e($eq['etat']) ?></span></td>
+              <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+            </tr>
+          <?php endforeach; ?>
         </tbody>
       </table>
     </div>
