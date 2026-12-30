@@ -89,27 +89,25 @@ Seule la requête reste en haut du fichier ; la boucle `foreach` remplace les li
 
 29/12 17:18 - 30/12 04:23
 3
-Page `formulaire.php` : validation côté serveur, messages d'erreur, conservation de la saisie, enregistrement du prêt et passage à « Prêté » dans une transaction, requêtes préparées, avec l'aide de l'IA
-Aucun prêt ne s'enregistrait : dates toujours refusées, `FOR UPDATE` non reconnu par SQLite, colonne `date_retour` inexistante ; la validation s'exécutait aussi à l'ouverture de la page
-Dates vérifiées avec `DateTime::createFromFormat`, `FOR UPDATE` supprimé, colonne `date_retour_prevue` utilisée, validation placée dans le `if` POST
+Page `formulaire.php` : validation côté serveur, messages d'erreur, conservation de la saisie, enregistrement du prêt et passage à « Prêté » dans une transaction, requêtes préparées
 
 
 
 
-
+30/12
 4
+Page `detail.php` : identifiant validé avec `filter_input`, informations de l'équipement, historique des prêts, bouton « Emprunter » si disponible ; `formulaire.php` redirige vers la page de l'équipement
 
 
 
 
 
 
-
-
+30/12 09:40
 5
-
-
-
+Création de `inc/header.php` et `inc/footer.php`, utilisés par `liste.php`, `detail.php` et `formulaire.php`
+Le titre et le lien actif du menu changent selon la page
+Variables `$titre` et `$pageActive` définies avant le `require` de l'en-tête
 
 
 
@@ -156,7 +154,11 @@ Les deux syntaxes produisent le même résultat.
 Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?
 Réponse :
 Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre include et require ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?
-Réponse :
+
+Réponse : 
+
+36 lignes identiques entre liste.php et formulaire.php (sans les lignes vides) : 10 pour le début de page et <body>, 20 pour l'en-tête et la navigation, 6 pour le pied de page. Seuls changent le titre et le lien actif du menu.
+
 Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?
 Réponse :
 
