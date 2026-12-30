@@ -16,15 +16,15 @@ Durée réelle
     12h
 
 Dépôt public
-
+https://github.com/StephanieHenintsoa/m1-pret-materiel.git
 
 Chemin de ce journal
 journal/seance-02/journal-seance-02.md
 Dernier commit
-
+`b0fe5c7` : Choix de défi: retour de prêt
 
 Système et version de PHP
-
+Ubuntu 24.04.4 LTS, PHP 8.3.6
 
 
 
@@ -38,25 +38,25 @@ Compétence
 Écrire du SQL (CREATE, INSERT, SELECT)
 ☐
 ☐
-☐
+☒
 ☐
 Connexion et requêtes avec PDO
 ☐
 ☐
-☐
+☒
 ☐
 Requêtes préparées
 ☐
-☐
+☒
 ☐
 ☐
 Traitement d'un formulaire POST
 ☐
-☐
+☒
 ☐
 ☐
 Échappement et failles XSS
-☐
+☒
 ☐
 ☐
 ☐
@@ -90,8 +90,8 @@ Seule la requête reste en haut du fichier ; la boucle `foreach` remplace les li
 29/12 17:18 - 30/12 04:23
 3
 Page `formulaire.php` : validation côté serveur, messages d'erreur, conservation de la saisie, enregistrement du prêt et passage à « Prêté » dans une transaction, requêtes préparées
-
-
+Aucun prêt ne s'enregistrait : colonne `date_retour` inexistante dans la table `prets` ; la validation s'exécutait aussi à l'ouverture de la page
+Colonne `date_retour_prevue` utilisée dans l'`INSERT`, validation placée dans le `if` POST
 
 
 30/12
@@ -121,11 +121,11 @@ Variables `$titre` et `$pageActive` définies avant le `require` de l'en-tête
 
 
 
-
+30/12 13:50
 7
-
-
-
+Défi A, retour de prêt : bouton « Enregistrer le retour » dans `detail.php` pour les prêts en cours ; `retour.php` (POST uniquement) enregistre la date de retour et remet l'équipement à « Disponible » dans une transaction
+`FOR UPDATE` non reconnu par SQLite ; le bouton envoyait l'identifiant 0, car `id` manquait dans le `SELECT` de l'historique
+`FOR UPDATE` supprimé, colonne `id` ajoutée au `SELECT`
 
 
 
@@ -134,6 +134,8 @@ Questions posées par le TP
 Partie 1 : quelle différence de comportement entre php init.php lancé une première fois et une seconde fois ? Quel rôle joue PDO::ERRMODE_EXCEPTION ? Pourquoi le fichier .sqlite n'est-il pas versionné ?
 
 Réponse :
+Au premier lancement, php init.php crée le fichier data/pret.sqlite, puis les tables et les données de départ. Au second lancement, le fichier existe déjà : schema.sql supprime les tables (DROP TABLE IF EXISTS) et les recrée. Le message affiché est le même (« Base créée : 4 équipements »), mais les prêts ajoutés entre-temps sont effacés.
+
 PDO::ERRMODE_EXCEPTION permet à PDO de déclencher une exception lorsqu'une erreur survient lors de l'exécution d'une requête SQL.
 Cela permet de détecter les erreurs et de les gérer avec try/catch, au lieu de les ignorer silencieusement.
 
@@ -153,6 +155,10 @@ Les deux syntaxes produisent le même résultat.
 
 Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?
 Réponse :
+Avec la redirection, F5 recharge seulement la page affichée (requête GET) : le formulaire n'est pas renvoyé et aucun deuxième prêt n'est créé.
+
+Sans la redirection, le résultat ne serait pas le même : la dernière requête serait le POST, donc le navigateur proposerait de renvoyer le formulaire. Dans mon application, ce second envoi serait refusé car l'équipement n'est plus « Disponible », mais sans ce contrôle le prêt serait enregistré en double.
+
 Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre include et require ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?
 
 Réponse : 
@@ -196,7 +202,7 @@ Oui
 
 
 Actualisation (F5) après enregistrement
-Le prêt est enregistré une seule fois, et le Vidéoprojecteur a maintenant l'état « Prêté » dans la liste
+La liste se recharge sans renvoyer le formulaire : le prêt reste enregistré une seule fois et le Vidéoprojecteur reste « Prêté »
 Oui
 
 
@@ -259,22 +265,22 @@ Correction appliquée et résultat : <?= e($pret['emprunteur']) ?> ; la fenêtre
 5. Journal IA
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 Échange n° 1
-Partie / niveau :
-Essai seul avant le prompt (durée, résultat) :
-Prompt envoyé :
-Réponse retenue (résumé) :
-Réponse rejetée ou modifiée, avec la raison :
-Vérification effectuée (documentation PHP, test dans le navigateur, relecture du code) :
-Apprentissage (une phrase, avec vos mots) :
+Partie / niveau : Partie 3 – Enregistrement d'un prêt (formulaire.php).
+Essai seul avant le prompt (durée, résultat) : Durée : 40min. J'avais déjà écrit les validations, les transactions et les requêtes préparées, mais l'enregistrement d'un prêt ne fonctionnait pas.
+Prompt envoyé : « Ceci est déjà fait : [exigence 6], mais l'exigence 7 est-elle également respectée dans formulaire.php ? », puis « Corrige ».
+Réponse retenue (résumé) : Les requêtes SQL étaient déjà préparées, mais plusieurs corrections étaient nécessaires : vérifier correctement les dates, supprimer FOR UPDATE qui n'est pas compatible avec SQLite, utiliser la colonne date_retour_prevue et placer les validations dans la condition if ($_SERVER['REQUEST_METHOD'] === 'POST'). L'IA a ensuite appliqué les corrections.
+Réponse rejetée ou modifiée, avec la raison : Aucune. Les corrections proposées ont été conservées.
+Vérification effectuée : Tests réalisés par l'IA sur une copie du projet, puis tests personnels dans le navigateur (section 3).
+Apprentissage (une phrase, avec vos mots) : J'ai appris qu'une requête préparée ne garantit pas à elle seule le bon fonctionnement d'un enregistrement : il faut également vérifier les données, respecter la structure de la base de données et gérer correctement les transactions.
+
 Échange n° 2
-Partie / niveau :
-Essai seul avant le prompt :
-Prompt envoyé :
-Réponse retenue :
-Réponse rejetée ou modifiée :
-Vérification effectuée :
-Apprentissage :
-(Dupliquez le bloc autant de fois que nécessaire.)
+Partie / niveau : Parties 3 et 4 – Gestion des exceptions PDO et récupération de l'identifiant.
+Essai seul avant le prompt (durée, résultat) : Durée : 20min . Je ne comprenais pas la relation entre try/catch et PDO::ERRMODE_EXCEPTION, ni pourquoi utiliser filter_input() plutôt que $_GET pour récupérer un identifiant.
+Prompt envoyé : « Utilise-t-on try/catch avec ERRMODE_EXCEPTION ? » et « Pourquoi ne pas utiliser la méthode $_GET ? ».
+Réponse retenue (résumé) : PDO::ERRMODE_EXCEPTION permet à PDO de déclencher une exception lorsqu'une erreur SQL survient, tandis que try/catch permet de récupérer et de gérer cette exception. De son côté, filter_input() permet de récupérer une valeur provenant d'une entrée utilisateur et de la valider, contrairement à (int) qui effectue uniquement une conversion forcée (par exemple, 3abc devient 3).
+Réponse rejetée ou modifiée, avec la raison : Aucune. J'ai conservé l'utilisation de filter_input() dans detail.php.
+Vérification effectuée : Relecture du code de inc/db.php et de detail.php pour vérifier la configuration PDO et la récupération de l'identifiant.
+Apprentissage (une phrase, avec vos mots) : J'ai appris que try/catch permet de gérer les erreurs déclenchées par PDO et que filter_input() permet de vérifier la validité d'une donnée reçue avant de l'utiliser dans le programme.
 
 6. Erreurs et corrections
 Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiqués.
@@ -321,17 +327,56 @@ Une gestion plus détaillée des messages d'erreur pourrait améliorer l'expéri
 
 8. Auto-évaluation finale (sans IA, de mémoire)
 1. Différence entre GET et POST, avec un usage de chacun dans l'application
+Réponse:
+GET permet de transmettre des informations dans l'URL. Il est principalement utilisé pour consulter ou rechercher des données.
+
+POST permet de transmettre des informations dans le corps de la requête HTTP. Il est utilisé pour effectuer une action qui modifie les données.
+- GET : rechercher un équipement avec liste.php?research=ordinateur.
+- POST : enregistrer le retour d'un équipement via retour.php.
+
 2. Pourquoi une requête préparée plutôt qu'une concaténation ?
+Réponse:
+J'utilise une requête préparée pour séparer les instructions SQL des données saisies par l'utilisateur. Cela permet d'éviter les injections SQL, contrairement à la concaténation qui peut permettre à un utilisateur de modifier le comportement de la requête en saisissant du code SQL malveillant.
+
 3. Rôle de htmlspecialchars, et faille évitée
+Réponse:
+htmlspecialchars transforme certains caractères spéciaux HTML en entités HTML afin qu'ils soient affichés comme du texte et non interprétés comme du code par le navigateur.
+
+Il permet notamment de prévenir les attaques XSS (Cross-Site Scripting), qui consistent à injecter du code HTML ou JavaScript malveillant dans une page web.
+
 4. Pourquoi rediriger après un POST réussi ?
+Réponse:
+Je redirige l'utilisateur après un POST réussi pour éviter que le formulaire soit envoyé une deuxième fois lorsqu'il actualise la page.
+
+Cela évite notamment les doublons et applique le principe POST/Redirect/GET : après le traitement du POST, l'utilisateur est redirigé vers une page utilisant GET.
+
 5. Différence entre include et require
+Réponse:
+Les deux instructions permettent d'intégrer un fichier PHP dans un autre fichier.
+- include : si le fichier est introuvable, PHP génère un avertissement, mais continue l'exécution du script.
+- require : si le fichier est introuvable, PHP génère une erreur fatale et arrête l'exécution du script.
+Dans mon application, j'utilise require pour charger le fichier inc/db.php, car la connexion à la base de données est indispensable au fonctionnement des pages concernées.
+
 6. Deux défauts de l'organisation actuelle du code (une page, un fichier)
+Premier défaut : la duplication du code.
+
+Certaines instructions peuvent être répétées dans plusieurs fichiers, comme la connexion à la base de données ou l'affichage des éléments HTML communs. Cela rend les modifications plus difficiles à maintenir.
+
+Deuxième défaut : le mélange des responsabilités.
+
+Dans une même page PHP, on retrouve parfois le traitement des données, les requêtes SQL et le code HTML. Cela rend le code moins lisible, plus difficile à tester et à faire évoluer.
 
 9. Bilan
 Une notion maintenant claire :
+Je comprends maintenant mieux la différence entre `require` et `include`, les méthodes HTTP GET et POST, l'utilisation de certaines requêtes SQL ainsi que le principe de redirection après une soumission de formulaire.
+
 Une notion encore floue :
 Une ligne de code que je ne saurais pas expliquer (fichier, ligne) :
-Part du travail assistée par l'IA (estimation en %) :
+Lors de test locaux , j'ai pas compris cette requete:
+SELECT * FROM equipements
+WHERE designation LIKE '%' OR '1'='1%'
+ORDER BY reference; 
+Part du travail assistée par l'IA (estimation en %) :55%
 Trois répétitions ou défauts repérés dans mon code actuel (pour la séance 3) : 1. 2. 3.
 Question à poser en début de séance 3 :
 Niveau perçu après la séance
@@ -343,26 +388,26 @@ Compétence
 Écrire du SQL (CREATE, INSERT, SELECT)
 ☐
 ☐
-☐
+☒
 ☐
 Connexion et requêtes avec PDO
 ☐
 ☐
-☐
+☒
 ☐
 Requêtes préparées
 ☐
-☐
+☒
 ☐
 ☐
 Traitement d'un formulaire POST
 ☐
 ☐
-☐
+☒
 ☐
 Échappement et failles XSS
 ☐
-☐
+☒
 ☐
 ☐
 
