@@ -23,7 +23,7 @@
               <a class="nav-link active" aria-current="true" href="liste.html">Équipements</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+              <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
             </li>
           </ul>
           <button type="button" class="btn btn-sm btn-outline-light ms-md-3" id="bascule-theme">Thème sombre</button>
@@ -33,7 +33,7 @@
   </header>
 
   <main class="container my-4">
-    <p><a href="liste.html">&larr; Retour à la liste</a></p>
+    <p><a href="liste.php">&larr; Retour à la liste</a></p>
 
     <div class="card mb-4">
       <div class="card-body">
@@ -42,7 +42,7 @@
           <span class="badge rounded-pill text-bg-success">Disponible</span>
         </div>
         <p class="card-text text-body-secondary">Salle B12 · acheté en 2023</p>
-        <a class="btn btn-primary" href="formulaire.html">Emprunter</a>
+        <a class="btn btn-primary" href="formulaire.php">Emprunter</a>
       </div>
     </div>
 
@@ -60,3 +60,4 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

@@ -87,11 +87,11 @@ Seule la requête reste en haut du fichier ; la boucle `foreach` remplace les li
 
 
 
-
+29/12 17:18 - 30/12 04:23
 3
-
-
-
+Page `formulaire.php` : validation côté serveur, messages d'erreur, conservation de la saisie, enregistrement du prêt et passage à « Prêté » dans une transaction, requêtes préparées, avec l'aide de l'IA
+Aucun prêt ne s'enregistrait : dates toujours refusées, `FOR UPDATE` non reconnu par SQLite, colonne `date_retour` inexistante ; la validation s'exécutait aussi à l'ouverture de la page
+Dates vérifiées avec `DateTime::createFromFormat`, `FOR UPDATE` supprimé, colonne `date_retour_prevue` utilisée, validation placée dans le `if` POST
 
 
 
@@ -165,32 +165,36 @@ Test
 Résultat observé
 Conforme au cahier des charges ?
 Formulaire vide
+Les 4 erreurs s'affichent dans un cadre rouge : nom, e-mail, date de sortie et date de retour obligatoires
+Oui
+
+
+E-mail invalide:
+Oui (affichage de l'alerte :email invalide)
 
 
 
-
-E-mail invalide
-
-
-
-
-Retour antérieur à la sortie
-
+Retour antérieur à la sortie:
+Erreur la date de retour doit etre supérieure à la date de sortie
+Oui
 
 
 
 Prêt valide : prêt enregistré, état de l'équipement modifié
-
-
+Prêt enregistré et redirection vers la liste équipement(voire état:"Prêté)
+Oui
 
 
 Actualisation (F5) après enregistrement
+Le prêt est enregistré une seule fois, et le Vidéoprojecteur a maintenant l'état « Prêté » dans la liste
+Oui
 
 
 
 
 Équipement déjà prêté, valeur du champ modifiée dans les outils de développement
-
+En remplaçant la valeur 3 par 2 (ordinateur déjà prêté), le message « L'équipement sélectionné n'existe pas ou n'est plus disponible. » s'affiche et aucun prêt n'est créé
+Oui
 
 
 
