@@ -164,7 +164,11 @@ La différence concerne le comportement en cas de fichier introuvable : include 
 Le partage de variables entre plusieurs fichiers est fragile car il crée une dépendance entre eux. Un fichier peut dépendre d'une variable déclarée dans un autre fichier sans que cela soit évident. Si cette variable est renommée, supprimée ou n'est pas initialisée, cela peut provoquer des erreurs. De plus, l'ordre de chargement des fichiers peut influencer le fonctionnement du programme.
 
 Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?
-Réponse :
+Réponse :Non, une requête préparée ne suffit pas à elle seule. Elle protège la base contre l'injection SQL, car la valeur est envoyée séparément du code SQL. Elle suffit quand la valeur sert seulement dans la requête, comme l'id de detail.php.
+
+L'échappement HTML reste nécessaire dès qu'une valeur est affichée dans une page, même si elle vient de la base. Dans l'expérience B, le script a été enregistré avec une requête préparée, mais il s'est exécuté à l'affichage sans e().
+
+Les deux ne sont pas interchangeables : prepare() protège la base, e() protège la page. Il faut utiliser les deux.
 
 3. Tests du formulaire (partie 3)
 Test
@@ -289,10 +293,31 @@ Comment l'éviter
 
 
 7. Défi de niveau 3 (si réalisé)
-Défi choisi (A, B, C ou D) :
+Défi choisi (A, B, C ou D) :A
 Démarche suivie :
+J'ai commencé par modifier la page detail.php pour ajouter un bouton « Enregistrer le retour » dans l'historique des prêts.
+
+J'ai affiché ce bouton uniquement pour les prêts dont la date de retour effective est encore NULL.
+
+J'ai rajouter du code dans retour.php pour traiter l'action avec la méthode POST.
+
+J'ai récupéré l'identifiant du prêt et vérifié que celui-ci existe et qu'il n'a pas déjà été retourné.
+
+J'ai utilisé une transaction SQL pour effectuer deux opérations : renseigner la date de retour effective et remettre l'équipement à l'état « Disponible ».
+
+J'ai validé la transaction avec COMMIT si les opérations réussissent et utilisé ROLLBACK en cas d'erreur.
+
+Enfin, j'ai redirigé l'utilisateur vers la page de détail de l'équipement.
+
 Résultat (captures dans journal/seance-02/captures/) :
+Le bouton « Enregistrer le retour » apparaît uniquement pour les prêts "Prêté"
+Après avoir cliqué sur le bouton,l'état de l'équipement passe de « Prêté » à « Disponible ».
 Limites constatées :
+
+Le retour est enregistré à la date du jour, sans possibilité de choisir une date différente.
+Une connexion à la base de données est nécessaire pour effectuer l'opération.
+La fonctionnalité ne permet pas de modifier la date de retour après son enregistrement.
+Une gestion plus détaillée des messages d'erreur pourrait améliorer l'expérience utilisateur
 
 8. Auto-évaluation finale (sans IA, de mémoire)
 1. Différence entre GET et POST, avec un usage de chacun dans l'application

@@ -28,7 +28,7 @@ if (!$equipement) {
 
 // 3. Select :Historique des prêts du plus récent
 $request = $pdo->prepare(
-    "SELECT emprunteur, date_sortie, date_retour_prevue,date_retour_effective FROM prets
+    "SELECT id, emprunteur, date_sortie, date_retour_prevue, date_retour_effective FROM prets
      WHERE equipement_id = :id
      ORDER BY date_sortie DESC"
 );
@@ -107,6 +107,15 @@ require __DIR__ . '/inc/header.php';
                             <span class="text-body-secondary">
                                 Retour non effectué
                             </span>
+                            <form action="retour.php" method="POST" class="d-inline">
+
+                                <input type="hidden" name="id" value="<?= (int) $pret['id'] ?>">
+
+                                <button type="submit" class="btn btn-sm btn-success">
+                                    Enregistrer le retour
+                                </button>
+
+                            </form>
 
                         <?php endif; ?>
 
