@@ -69,9 +69,9 @@ Actions réalisées
 Difficulté rencontrée
 Solution trouvée
 
-
+23/12 16:10 - 21:05
 1
-
+Base SQLite : tables `equipements` et `prets` avec les données de départ dans `schema.sql`, fonctions `connecter()` et `e()` dans `inc/db.php`, création de la base avec `php init.php`
 
 
 
@@ -112,11 +112,11 @@ Variables `$titre` et `$pageActive` définies avant le `require` de l'en-tête
 
 
 
-
+30/12 09:59 - 13:28
 6
-
-
-
+Champ de recherche dans `liste.php`, puis expérience A (injection SQL avec une requête concaténée) et expérience B (faille XSS sur le nom de l'emprunteur dans `detail.php`)
+Avec la saisie `' OR '1'='1`, je ne comprenais pas pourquoi tous les équipements s'affichaient ; avec un nom contenant `<script>`, une fenêtre « XSS » s'ouvrait à chaque chargement
+Requête préparée avec `:research` pour la recherche, échappement avec `e()` à l'affichage du nom
 
 
 
@@ -289,13 +289,25 @@ Cause trouvée
 Correction
 Comment l'éviter
 
+`SQLSTATE[HY000]: General error: 1 near "FOR": syntax error` (retour.php, ligne 32, et formulaire.php, ligne 78)
+`FOR UPDATE` existe dans MySQL et PostgreSQL, mais pas dans SQLite
+Suppression de `FOR UPDATE` à la fin du `SELECT`
+Vérifier que la syntaxe SQL est acceptée par SQLite avant de l'utiliser
 
+`SQLSTATE[HY000]: General error: 1 table prets has no column named date_retour` (formulaire.php, ligne 87)
+La colonne s'appelle `date_retour_prevue` dans `schema.sql`
+`date_retour` remplacé par `date_retour_prevue` dans l'`INSERT`
+Relire `schema.sql` avant d'écrire une requête
 
+`Call to undefined function string()` (formulaire.php, ligne 213)
+`e(string(remarques))` : `string()` n'existe pas en PHP et il manquait le `$` devant `remarques`
+Remplacé par `e($remarques)`
+Vérifier le `$` devant chaque variable et tester la page après chaque modification
 
-
-
-
-
+`Undefined array key "id"` (detail.php, ligne 112)
+Le bouton « Enregistrer le retour » utilise `$pret['id']`, mais le `SELECT` de l'historique ne récupérait pas `id`
+`id` ajouté dans le `SELECT`
+Vérifier que chaque colonne affichée est présente dans le `SELECT`
 
 
 7. Défi de niveau 3 (si réalisé)
