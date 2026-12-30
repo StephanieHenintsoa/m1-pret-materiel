@@ -230,14 +230,27 @@ explication :
 Le guillemet saisi ferme le texte et la suite devient du code SQL. LIKE '%' est vrai pour toutes les désignations, donc les 4 équipements s'affichent. La partie '1'='1%' est fausse à cause du % ajouté à la fin.
  
 Correction appliquée (copiez la ligne de code) :
+$sql = "SELECT * FROM equipements
+        WHERE designation LIKE :research
+        ORDER BY reference";
+
+$stmt = $pdo->prepare($sql);
+
+$stmt->execute([
+    'research' => '%' . $research . '%'
+]);
 
 Résultat après correction :
+Après avoir effectué la même recherche avec ' OR '1'='1, la requête ne retourne plus tous les équipements. La chaîne saisie est considérée comme une valeur de recherche et non comme du code SQL.
+
+Cette correction permet de prévenir les injections SQL en séparant les instructions SQL des données fournies par l'utilisateur.
+
 Expérience B : faille XSS
-Ligne de code sans échappement :
-Valeur enregistrée :
-Comportement observé dans la page :
-Explication :
-Correction appliquée et résultat :
+Ligne de code sans échappement :<?= $pret['emprunteur'] ?>
+Valeur enregistrée : <script>alert('XSS')</script>
+Comportement observé dans la page : une fenêtre « XSS » s'ouvre à chaque chargement, et le nom n'apparaît pas dans l'historique
+Explication :le nom est inséré sans échappement dans le HTML, donc le navigateur l'exécute comme du JavaScript
+Correction appliquée et résultat : <?= e($pret['emprunteur']) ?> ; la fenêtre ne s'ouvre plus et le nom s'affiche comme du texte
 
 5. Journal IA
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
