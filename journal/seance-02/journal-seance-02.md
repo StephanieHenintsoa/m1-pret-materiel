@@ -3,17 +3,17 @@ Journal de la séance 2 : PHP à l'ancienne et SQLite
 
 
 
-Numéro ETU
+Numéro ETU 002632
 
 
-Nom et prénom
+Nom et prénom RAZAKAMANANA  Henintsoa Stephanie
 
 
-Date
+Date    29/12/2026 - 30/12/2026
 
 
 Durée réelle
-
+    12h
 
 Dépôt public
 
@@ -159,6 +159,10 @@ Réponse :
 
 36 lignes identiques entre liste.php et formulaire.php (sans les lignes vides) : 10 pour le début de page et <body>, 20 pour l'en-tête et la navigation, 6 pour le pied de page. Seuls changent le titre et le lien actif du menu.
 
+La différence concerne le comportement en cas de fichier introuvable : include affiche un avertissement (Warning) et le programme continue généralement son exécution, tandis que require déclenche une erreur fatale (Error) et arrête le programme.
+
+Le partage de variables entre plusieurs fichiers est fragile car il crée une dépendance entre eux. Un fichier peut dépendre d'une variable déclarée dans un autre fichier sans que cela soit évident. Si cette variable est renommée, supprimée ou n'est pas initialisée, cela peut provoquer des erreurs. De plus, l'ordre de chargement des fichiers peut influencer le fonctionnement du programme.
+
 Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?
 Réponse :
 
@@ -205,9 +209,28 @@ Oui
 4. Expériences de sécurité (partie 6)
 Expérience A : injection SQL
 Requête avec concaténation (copiez la ligne de code) :
+
+// Construire la requête SQL avec concaténation
+$sql = "SELECT * FROM equipements
+        WHERE designation LIKE '%$research%'
+        ORDER BY reference";
+
 Recherche normale (valeur saisie et résultat) :
-Recherche ' OR '1'='1 : requête obtenue, résultat affiché, explication :
+Ordi , valeur obtenue après recherche => ligne "Ordinateur portable" affiché
+
+Recherche ' OR '1'='1 : 
+requête obtenue:
+SELECT * FROM equipements
+WHERE designation LIKE '%' OR '1'='1%'
+ORDER BY reference; 
+résultat affiché:
+Tous les équipements dont la désignation n'est pas NULL.
+
+explication :
+Le guillemet saisi ferme le texte et la suite devient du code SQL. LIKE '%' est vrai pour toutes les désignations, donc les 4 équipements s'affichent. La partie '1'='1%' est fausse à cause du % ajouté à la fin.
+ 
 Correction appliquée (copiez la ligne de code) :
+
 Résultat après correction :
 Expérience B : faille XSS
 Ligne de code sans échappement :
