@@ -118,7 +118,7 @@ if (empty($erreurs)) {
 
         $pdo->commit();
 
-        header('Location: liste.php');
+        header('Location: detail.php?id=' . (int) $equipementId);
         exit;
 
     } catch (Throwable $e) {

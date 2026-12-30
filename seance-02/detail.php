@@ -1,4 +1,3 @@
-
 <?php
 require __DIR__ . '/inc/db.php';
 
@@ -63,7 +62,7 @@ $prets = $request->fetchAll();
 
             <div class="container">
 
-                <a class="navbar-brand" href="index.html">
+                <a class="navbar-brand" href="index.php">
                     Prêt de matériel
                 </a>
 
