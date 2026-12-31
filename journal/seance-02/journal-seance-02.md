@@ -389,7 +389,10 @@ SELECT * FROM equipements
 WHERE designation LIKE '%' OR '1'='1%'
 ORDER BY reference; 
 Part du travail assistée par l'IA (estimation en %) :55%
-Trois répétitions ou défauts repérés dans mon code actuel (pour la séance 3) : 1. 2. 3.
+Trois répétitions ou défauts repérés dans mon code actuel (pour la séance 3) :
+1. Mélange des rôles : dans `formulaire.php`, `detail.php` et `liste.php`, les requêtes SQL, le traitement des données et le HTML sont dans le même fichier (`formulaire.php` fait 199 lignes).
+2. Logique répétée : la vérification « équipement disponible » est écrite deux fois dans `formulaire.php` (lignes 75 et 89), et `require 'inc/db.php'` suivi de `connecter()` est recopié dans chaque page.
+3. Liens et noms de fichiers écrits en dur : `detail.php?id=` apparaît dans `liste.php`, `formulaire.php` et `retour.php`. Si je renomme `detail.php`, je dois corriger chaque fichier. De plus, `index.php` est vide, donc le lien « Prêt de matériel » du menu ouvre une page blanche.
 Question à poser en début de séance 3 :
 Niveau perçu après la séance
 Compétence
